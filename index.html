@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Dia dos Namorados</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      font-family: Arial, sans-serif;
+      background: #fff0f5;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    img {
+      width: 250px;
+      max-width: 80%;
+      border-radius: 20px;
+      transition: 0.5s;
+    }
+
+    h1 {
+      color: #ff4f8b;
+      font-size: 2rem;
+      transition: 0.5s;
+    }
+
+    .love-message {
+      color: #ff1493;
+      font-size: 2.5rem;
+      animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      0%   { transform: scale(1); }
+      50%  { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    .buttons {
+      display: flex;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    button {
+      padding: 0 28px;
+      height: 50px;
+      border: none;
+      border-radius: 100px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 700;
+      font-family: Arial, sans-serif;
+      letter-spacing: 0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    #yes {
+      background: #ff4f8b;
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(255,79,139,0.40);
+    }
+    #yes:hover { background: #e03577; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,79,139,0.45); }
+    #yes:active { transform: scale(0.97); }
+
+    #no {
+      background: transparent;
+      color: #c45;
+      border: 2px solid #ffb3cc;
+      position: relative;
+    }
+    #no:hover { background: #fff0f5; border-color: #ff4f8b; }
+    #no:active { transform: scale(0.97); }
+
+    .confetti {
+      position: fixed;
+      top: -10px;
+      border-radius: 3px;
+      animation: fall linear forwards;
+      z-index: 999;
+      pointer-events: none;
+    }
+    @keyframes fall { to { transform: translateY(110vh) rotate(720deg); opacity: 0; } }
+
+    .love-word {
+      position: fixed;
+      font-family: Arial, sans-serif;
+      font-weight: 700;
+      color: #ff4f8b;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 100;
+      animation: wordFloat 2.8s ease-out forwards;
+      white-space: nowrap;
+    }
+    @keyframes wordFloat {
+      0%   { opacity: 0; transform: translateY(0) scale(0.6); }
+      20%  { opacity: 1; transform: translateY(-20px) scale(1); }
+      80%  { opacity: 0.7; transform: translateY(-90px) scale(1); }
+      100% { opacity: 0; transform: translateY(-140px) scale(0.9); }
+    }
+
+    .orbit-wrap {
+      position: relative;
+      width: 80px;
+      height: 80px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 12px;
+    }
+    .orbit-heart {
+      position: absolute;
+      font-size: 18px;
+      animation: orbit linear infinite;
+    }
+    @keyframes orbit {
+      from { transform: rotate(var(--start)) translateX(38px) rotate(calc(-1 * var(--start))); }
+      to   { transform: rotate(calc(var(--start) + 360deg)) translateX(38px) rotate(calc(-1 * (var(--start) + 360deg))); }
+    }
+
+    /* ══════════════════════════════════
+       OVERLAY
+    ══════════════════════════════════ */
+    #letter-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    #letter-overlay.show { display: flex; }
+
+    .letter-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(40, 5, 20, 0.60);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      animation: backdropIn 0.5s ease forwards;
+    }
+    @keyframes backdropIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .letter-wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 560px;
+      width: 100%;
+      animation: letterDrop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    @keyframes letterDrop {
+      from { opacity: 0; transform: translateY(-80px) scale(0.88) rotate(-2deg); }
+      to   { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+    }
+
+    /* ══════════════════════════════════
+       PAPEL
+    ══════════════════════════════════ */
+    .letter-paper {
+      position: relative;
+      background: #FDFAF3;
+      border-radius: 4px 4px 8px 8px;
+      padding: 70px 48px 44px;
+      box-shadow:
+        0 2px 0 #C8A84B,
+        0 12px 70px rgba(50,10,25,0.40),
+        0 2px 12px rgba(0,0,0,0.15);
+      max-height: 88vh;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255,79,139,0.3) transparent;
+    }
+    .letter-paper::-webkit-scrollbar { width: 4px; }
+    .letter-paper::-webkit-scrollbar-thumb { background: rgba(255,79,139,0.3); border-radius: 4px; }
+
+    /* linhas pautadas */
+    .letter-paper::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        transparent, transparent 33px,
+        rgba(200,168,75,0.13) 33px, rgba(200,168,75,0.13) 34px
+      );
+      pointer-events: none;
+      border-radius: inherit;
+    }
+
+    /* margem esquerda */
+    .letter-paper::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 62px; bottom: 0;
+      width: 1px;
+      background: rgba(255, 79, 139, 0.14);
+      pointer-events: none;
+    }
+
+    /* ══════════════════════════════════
+       FLORES DECORATIVAS (SVG inline)
+    ══════════════════════════════════ */
+    .floral-top {
+      position: absolute;
+      top: -2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .floral-corner-tl {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .floral-corner-tr {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      pointer-events: none;
+      z-index: 2;
+      transform: scaleX(-1);
+    }
+    .floral-corner-bl {
+      position: absolute;
+      bottom: 6px;
+      left: 6px;
+      pointer-events: none;
+      z-index: 2;
+      transform: scaleY(-1);
+    }
+    .floral-corner-br {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      pointer-events: none;
+      z-index: 2;
+      transform: scale(-1);
+    }
+
+    /* ══════════════════════════════════
+       BUQUÊ
+    ══════════════════════════════════ */
+    .bouquet-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ══════════════════════════════════
+       SELO
+    ══════════════════════════════════ */
+    .letter-seal {
+      position: absolute;
+      top: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 60px;
+      background: radial-gradient(circle at 38% 32%, #ff7aaa, #d4245a);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      box-shadow: 0 4px 20px rgba(212,36,90,0.55), 0 0 0 4px #FDFAF3, 0 0 0 5.5px rgba(200,168,75,0.5);
+      animation: sealPulse 2.4s ease-in-out infinite;
+      z-index: 3;
+    }
+    @keyframes sealPulse {
+      0%,100% { transform: translateX(-50%) scale(1); }
+      50%      { transform: translateX(-50%) scale(1.09); }
+    }
+
+    /* ══════════════════════════════════
+       TIPOGRAFIA DA CARTA
+    ══════════════════════════════════ */
+    .letter-ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 10.5px;
+      letter-spacing: 0.28em;
+      color: #B8902A;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      position: relative;
+      z-index: 1;
+    }
+    .letter-ornament::before, .letter-ornament::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(200,168,75,0.5), transparent);
+    }
+
+    .letter-date {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 12px;
+      font-style: italic;
+      color: #A8885A;
+      text-align: right;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .letter-salutation {
+      font-family: 'Great Vibes', cursive;
+      font-size: 36px;
+      color: #c02055;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 1;
+      line-height: 1.2;
+    }
+
+    .letter-body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 16.5px;
+      color: #3E1825;
+      line-height: 2.15;
+      text-align: left;
+      position: relative;
+      z-index: 1;
+    }
+    .letter-body p { margin: 0 0 14px; }
+
+    .para-divider {
+      text-align: center;
+      font-size: 13px;
+      opacity: 0.35;
+      margin: 0 0 14px;
+      position: relative;
+      z-index: 1;
+      letter-spacing: 0.4em;
+    }
+
+    .letter-sign {
+      font-family: 'Great Vibes', cursive;
+      font-size: 28px;
+      color: #d4245a;
+      text-align: right;
+      margin-top: 18px;
+      line-height: 1.8;
+      position: relative;
+      z-index: 1;
+    }
+    .letter-sign span {
+      display: block;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 13px;
+      font-style: italic;
+      color: #A8885A;
+      letter-spacing: 0.08em;
+    }
+
+    .letter-postscript {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 12px;
+      color: #A8885A;
+      text-align: center;
+      margin-top: 16px;
+      font-style: italic;
+      letter-spacing: 0.06em;
+      position: relative;
+      z-index: 1;
+    }
+
+    .letter-close-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 22px auto 0;
+      padding: 0 36px;
+      height: 48px;
+      background: linear-gradient(135deg, #ff6fa3, #d4245a);
+      color: #fff;
+      border: none;
+      border-radius: 100px;
+      font-size: 15px;
+      font-family: Arial, sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 6px 24px rgba(212,36,90,0.42);
+      transition: transform 0.18s, box-shadow 0.18s;
+      letter-spacing: 0.02em;
+    }
+    .letter-close-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 32px rgba(212,36,90,0.48); }
+    .letter-close-btn:active { transform: scale(0.97); }
+
+    .typewriter { border-right: 2px solid #ff4f8b; }
+    .typewriter.done { border-right: none; }
+
+    /* divisor floral entre parágrafos */
+    .floral-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 4px 0 16px;
+      position: relative;
+      z-index: 1;
+      opacity: 0.5;
+    }
+    .floral-divider::before, .floral-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #d4245a60, transparent);
+    }
+  </style>
+</head>
+
+<body>
+
+  <img id="bear"
+    src="https://gifdb.com/images/high/cute-love-bear-roses-ou7zho5oosxnpo6k.gif"
+    alt="Urso apaixonado">
+
+  <h1 id="title">Você quer namorar comigo?</h1>
+
+  <div class="buttons" id="buttons">
+    <button id="yes" onclick="yesClick()">SIM! ❤️</button>
+    <button id="no" onmouseover="moveButton()">Não :(</button>
+  </div>
+
+  <!-- ════════════════ CARTA ════════════════ -->
+  <div id="letter-overlay" onclick="handleOverlayClick(event)">
+    <div class="letter-backdrop"></div>
+    <div class="letter-wrapper">
+      <div class="letter-paper">
+
+        <!-- SELO -->
+        <div class="letter-seal">💌</div>
+
+        <!-- FLORES CANTOS -->
+        <div class="floral-corner-tl">
+          <svg width="90" height="90" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- caule principal -->
+            <path d="M10 80 Q30 55 45 30" stroke="#6d9e4a" stroke-width="1.5" fill="none"/>
+            <path d="M10 80 Q20 60 28 50" stroke="#6d9e4a" stroke-width="1.2" fill="none"/>
+            <!-- folhas -->
+            <path d="M22 63 Q32 55 28 45 Q18 52 22 63Z" fill="#7ab84f" opacity="0.85"/>
+            <path d="M30 52 Q40 44 38 34 Q28 40 30 52Z" fill="#8ac45a" opacity="0.8"/>
+            <path d="M16 72 Q8 62 14 53 Q22 60 16 72Z" fill="#7ab84f" opacity="0.75"/>
+            <!-- rosa vermelha principal -->
+            <circle cx="46" cy="28" r="10" fill="#e8294e" opacity="0.15"/>
+            <path d="M46 18 Q52 22 52 28 Q52 34 46 38 Q40 34 40 28 Q40 22 46 18Z" fill="#e8294e"/>
+            <path d="M46 20 Q50 24 50 28 Q50 32 46 36 Q42 32 42 28 Q42 24 46 20Z" fill="#f5527a"/>
+            <path d="M38 25 Q40 20 46 20 Q44 26 38 25Z" fill="#f5527a"/>
+            <path d="M54 25 Q52 20 46 20 Q48 26 54 25Z" fill="#cc2244"/>
+            <path d="M46 36 Q40 33 40 28 Q43 32 46 36Z" fill="#cc2244"/>
+            <path d="M46 36 Q52 33 52 28 Q49 32 46 36Z" fill="#cc2244"/>
+            <circle cx="46" cy="28" r="3" fill="#fff" opacity="0.25"/>
+            <!-- rosa pequena lateral -->
+            <path d="M28 48 Q33 44 33 48 Q33 52 28 54 Q23 52 23 48 Q23 44 28 48Z" fill="#e8294e" opacity="0.9"/>
+            <path d="M28 49 Q31 46 31 48 Q31 51 28 53 Q25 51 25 48 Q25 46 28 49Z" fill="#f5527a" opacity="0.9"/>
+            <!-- florzinha branca/rosa -->
+            <circle cx="38" cy="56" r="5" fill="#ffd6e8" opacity="0.6"/>
+            <circle cx="38" cy="51" r="3" fill="#ffb3cc" opacity="0.8"/>
+            <circle cx="43" cy="54" r="3" fill="#ffb3cc" opacity="0.8"/>
+            <circle cx="41" cy="59" r="3" fill="#ffb3cc" opacity="0.8"/>
+            <circle cx="35" cy="59" r="3" fill="#ffd6e8" opacity="0.8"/>
+            <circle cx="33" cy="54" r="3" fill="#ffd6e8" opacity="0.8"/>
+            <circle cx="38" cy="56" r="2.5" fill="#ff4f8b" opacity="0.7"/>
+          </svg>
+        </div>
+        <div class="floral-corner-tr">
+          <svg width="90" height="90" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 80 Q30 55 45 30" stroke="#6d9e4a" stroke-width="1.5" fill="none"/>
+            <path d="M10 80 Q20 60 28 50" stroke="#6d9e4a" stroke-width="1.2" fill="none"/>
+            <path d="M22 63 Q32 55 28 45 Q18 52 22 63Z" fill="#7ab84f" opacity="0.85"/>
+            <path d="M30 52 Q40 44 38 34 Q28 40 30 52Z" fill="#8ac45a" opacity="0.8"/>
+            <path d="M16 72 Q8 62 14 53 Q22 60 16 72Z" fill="#7ab84f" opacity="0.75"/>
+            <circle cx="46" cy="28" r="10" fill="#e8294e" opacity="0.15"/>
+            <path d="M46 18 Q52 22 52 28 Q52 34 46 38 Q40 34 40 28 Q40 22 46 18Z" fill="#e8294e"/>
+            <path d="M46 20 Q50 24 50 28 Q50 32 46 36 Q42 32 42 28 Q42 24 46 20Z" fill="#f5527a"/>
+            <path d="M38 25 Q40 20 46 20 Q44 26 38 25Z" fill="#f5527a"/>
+            <path d="M54 25 Q52 20 46 20 Q48 26 54 25Z" fill="#cc2244"/>
+            <path d="M46 36 Q40 33 40 28 Q43 32 46 36Z" fill="#cc2244"/>
+            <path d="M46 36 Q52 33 52 28 Q49 32 46 36Z" fill="#cc2244"/>
+            <circle cx="46" cy="28" r="3" fill="#fff" opacity="0.25"/>
+            <path d="M28 48 Q33 44 33 48 Q33 52 28 54 Q23 52 23 48 Q23 44 28 48Z" fill="#e8294e" opacity="0.9"/>
+            <path d="M28 49 Q31 46 31 48 Q31 51 28 53 Q25 51 25 48 Q25 46 28 49Z" fill="#f5527a" opacity="0.9"/>
+            <circle cx="38" cy="56" r="5" fill="#ffd6e8" opacity="0.6"/>
+            <circle cx="38" cy="51" r="3" fill="#ffb3cc" opacity="0.8"/>
+            <circle cx="43" cy="54" r="3" fill="#ffb3cc" opacity="0.8"/>
+            <circle cx="41" cy="59" r="3" fill="#ffb3cc" opacity="0.8"/>
+            <circle cx="35" cy="59" r="3" fill="#ffd6e8" opacity="0.8"/>
+            <circle cx="33" cy="54" r="3" fill="#ffd6e8" opacity="0.8"/>
+            <circle cx="38" cy="56" r="2.5" fill="#ff4f8b" opacity="0.7"/>
+          </svg>
+        </div>
+        <div class="floral-corner-bl">
+          <svg width="80" height="80" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 80 Q30 55 45 30" stroke="#6d9e4a" stroke-width="1.5" fill="none" opacity="0.6"/>
+            <path d="M22 63 Q32 55 28 45 Q18 52 22 63Z" fill="#7ab84f" opacity="0.55"/>
+            <path d="M30 52 Q40 44 38 34 Q28 40 30 52Z" fill="#8ac45a" opacity="0.5"/>
+            <path d="M28 48 Q33 44 33 48 Q33 52 28 54 Q23 52 23 48 Q23 44 28 48Z" fill="#e8294e" opacity="0.6"/>
+            <path d="M28 49 Q31 46 31 48 Q31 51 28 53 Q25 51 25 48 Q25 46 28 49Z" fill="#f5527a" opacity="0.6"/>
+            <circle cx="38" cy="56" r="4" fill="#ffd6e8" opacity="0.5"/>
+            <circle cx="38" cy="51" r="2.5" fill="#ffb3cc" opacity="0.6"/>
+            <circle cx="43" cy="54" r="2.5" fill="#ffb3cc" opacity="0.6"/>
+            <circle cx="38" cy="56" r="2" fill="#ff4f8b" opacity="0.5"/>
+          </svg>
+        </div>
+        <div class="floral-corner-br">
+          <svg width="80" height="80" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 80 Q30 55 45 30" stroke="#6d9e4a" stroke-width="1.5" fill="none" opacity="0.6"/>
+            <path d="M22 63 Q32 55 28 45 Q18 52 22 63Z" fill="#7ab84f" opacity="0.55"/>
+            <path d="M30 52 Q40 44 38 34 Q28 40 30 52Z" fill="#8ac45a" opacity="0.5"/>
+            <path d="M28 48 Q33 44 33 48 Q33 52 28 54 Q23 52 23 48 Q23 44 28 48Z" fill="#e8294e" opacity="0.6"/>
+            <path d="M28 49 Q31 46 31 48 Q31 51 28 53 Q25 51 25 48 Q25 46 28 49Z" fill="#f5527a" opacity="0.6"/>
+            <circle cx="38" cy="56" r="4" fill="#ffd6e8" opacity="0.5"/>
+            <circle cx="38" cy="51" r="2.5" fill="#ffb3cc" opacity="0.6"/>
+            <circle cx="43" cy="54" r="2.5" fill="#ffb3cc" opacity="0.6"/>
+            <circle cx="38" cy="56" r="2" fill="#ff4f8b" opacity="0.5"/>
+          </svg>
+        </div>
+
+        <!-- BUQUÊ CENTRAL -->
+        <div class="bouquet-wrap">
+          <svg width="200" height="130" viewBox="0 0 200 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- fita -->
+            <path d="M85 120 Q100 112 115 120" stroke="#ff4f8b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M85 120 Q78 130 72 128 Q82 116 85 120Z" fill="#ff4f8b" opacity="0.8"/>
+            <path d="M115 120 Q122 130 128 128 Q118 116 115 120Z" fill="#ff4f8b" opacity="0.8"/>
+            <path d="M88 122 Q100 116 112 122 Q100 126 88 122Z" fill="#ffb3cc"/>
+            <!-- caules -->
+            <path d="M100 118 L100 85" stroke="#5a8c35" stroke-width="2" fill="none"/>
+            <path d="M100 110 Q88 100 80 80" stroke="#5a8c35" stroke-width="1.5" fill="none"/>
+            <path d="M100 108 Q112 98 120 78" stroke="#5a8c35" stroke-width="1.5" fill="none"/>
+            <path d="M100 106 Q92 94 88 68" stroke="#5a8c35" stroke-width="1.4" fill="none"/>
+            <path d="M100 105 Q108 93 112 67" stroke="#5a8c35" stroke-width="1.4" fill="none"/>
+            <path d="M100 103 Q95 90 96 62" stroke="#5a8c35" stroke-width="1.3" fill="none"/>
+            <path d="M100 102 Q105 89 104 62" stroke="#5a8c35" stroke-width="1.3" fill="none"/>
+            <!-- folhas -->
+            <path d="M92 96 Q84 88 88 78 Q96 84 92 96Z" fill="#70b040" opacity="0.85"/>
+            <path d="M108 94 Q116 86 112 76 Q104 82 108 94Z" fill="#70b040" opacity="0.85"/>
+            <path d="M86 86 Q78 80 80 70 Q88 74 86 86Z" fill="#82c050" opacity="0.75"/>
+            <path d="M114 84 Q122 78 120 68 Q112 72 114 84Z" fill="#82c050" opacity="0.75"/>
+            <!-- Rosa vermelha grande (centro) -->
+            <g transform="translate(100, 52)">
+              <circle r="14" fill="#e8294e" opacity="0.12"/>
+              <path d="M0,-12 Q8,-6 8,0 Q8,8 0,12 Q-8,8 -8,0 Q-8,-6 0,-12Z" fill="#d42040"/>
+              <path d="M0,-10 Q6,-5 6,0 Q6,6 0,10 Q-6,6 -6,0 Q-6,-5 0,-10Z" fill="#e8294e"/>
+              <path d="M-8,-4 Q-4,-10 0,-10 Q-2,-4 -8,-4Z" fill="#f05070"/>
+              <path d="M8,-4 Q4,-10 0,-10 Q2,-4 8,-4Z" fill="#c01830"/>
+              <path d="M-8,4 Q-10,0 -8,-4 Q-4,0 -8,4Z" fill="#f05070"/>
+              <path d="M8,4 Q10,0 8,-4 Q4,0 8,4Z" fill="#c01830"/>
+              <path d="M0,10 Q-8,8 -8,0 Q-4,4 0,10Z" fill="#c01830"/>
+              <path d="M0,10 Q8,8 8,0 Q4,4 0,10Z" fill="#d42040"/>
+              <circle r="4" fill="#fff" opacity="0.2"/>
+              <circle r="2" fill="#ffcccc" opacity="0.4"/>
+            </g>
+            <!-- Rosa vermelha esquerda -->
+            <g transform="translate(80, 62)">
+              <path d="M0,-10 Q7,-5 7,0 Q7,7 0,10 Q-7,7 -7,0 Q-7,-5 0,-10Z" fill="#c81838"/>
+              <path d="M0,-8 Q5,-4 5,0 Q5,5 0,8 Q-5,5 -5,0 Q-5,-4 0,-8Z" fill="#e8294e"/>
+              <path d="M-7,-2 Q-3,-8 0,-8 Q-1,-2 -7,-2Z" fill="#f05070"/>
+              <path d="M7,-2 Q3,-8 0,-8 Q1,-2 7,-2Z" fill="#c01830"/>
+              <circle r="3" fill="#fff" opacity="0.18"/>
+            </g>
+            <!-- Rosa vermelha direita -->
+            <g transform="translate(120, 60)">
+              <path d="M0,-10 Q7,-5 7,0 Q7,7 0,10 Q-7,7 -7,0 Q-7,-5 0,-10Z" fill="#c81838"/>
+              <path d="M0,-8 Q5,-4 5,0 Q5,5 0,8 Q-5,5 -5,0 Q-5,-4 0,-8Z" fill="#e8294e"/>
+              <path d="M-7,-2 Q-3,-8 0,-8 Q-1,-2 -7,-2Z" fill="#f05070"/>
+              <path d="M7,-2 Q3,-8 0,-8 Q1,-2 7,-2Z" fill="#c01830"/>
+              <circle r="3" fill="#fff" opacity="0.18"/>
+            </g>
+            <!-- Flor rosa (esq. alto) -->
+            <g transform="translate(88, 42)">
+              <ellipse cx="0" cy="-7" rx="4" ry="7" fill="#ffb3cc" transform="rotate(0)"/>
+              <ellipse cx="0" cy="-7" rx="4" ry="7" fill="#ff80aa" transform="rotate(72)"/>
+              <ellipse cx="0" cy="-7" rx="4" ry="7" fill="#ffb3cc" transform="rotate(144)"/>
+              <ellipse cx="0" cy="-7" rx="4" ry="7" fill="#ff80aa" transform="rotate(216)"/>
+              <ellipse cx="0" cy="-7" rx="4" ry="7" fill="#ffb3cc" transform="rotate(288)"/>
+              <circle r="4" fill="#ffd6e8"/>
+              <circle r="2" fill="#ff4f8b"/>
+            </g>
+            <!-- Flor rosa (dir. alto) -->
+            <g transform="translate(112, 44)">
+              <ellipse cx="0" cy="-7" rx="4" ry="7" fill="#ffb3cc" transform="rotate(0)"/>
+              <ellipse cx="0" cy="-7" rx="4" ry="7" fill="#ff80aa" transform="rotate(72)"/>
+              <ellipse cx="0" cy="-7" rx="4" ry="7" fill="#ffb3cc" transform="rotate(144)"/>
+              <ellipse cx="0" cy="-7" rx="4" ry="7" fill="#ff80aa" transform="rotate(216)"/>
+              <ellipse cx="0" cy="-7" rx="4" ry="7" fill="#ffb3cc" transform="rotate(288)"/>
+              <circle r="4" fill="#ffd6e8"/>
+              <circle r="2" fill="#ff4f8b"/>
+            </g>
+            <!-- Flor lavanda/lilas esquerda -->
+            <g transform="translate(74, 52)">
+              <ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="#d8b4fe" transform="rotate(0)"/>
+              <ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="#c084fc" transform="rotate(60)"/>
+              <ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="#d8b4fe" transform="rotate(120)"/>
+              <ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="#c084fc" transform="rotate(180)"/>
+              <ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="#d8b4fe" transform="rotate(240)"/>
+              <ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="#c084fc" transform="rotate(300)"/>
+              <circle r="3.5" fill="#ede9fe"/>
+              <circle r="1.5" fill="#9333ea"/>
+            </g>
+            <!-- Flor lavanda/lilas direita -->
+            <g transform="translate(126, 50)">
+              <ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="#d8b4fe" transform="rotate(0)"/>
+              <ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="#c084fc" transform="rotate(60)"/>
+              <ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="#d8b4fe" transform="rotate(120)"/>
+              <ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="#c084fc" transform="rotate(180)"/>
+              <ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="#d8b4fe" transform="rotate(240)"/>
+              <ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="#c084fc" transform="rotate(300)"/>
+              <circle r="3.5" fill="#ede9fe"/>
+              <circle r="1.5" fill="#9333ea"/>
+            </g>
+            <!-- pequenas flores brancas/margaridas -->
+            <g transform="translate(96, 36)">
+              <ellipse cx="0" cy="-5" rx="2.5" ry="5" fill="#fff0f5" transform="rotate(0)"/>
+              <ellipse cx="0" cy="-5" rx="2.5" ry="5" fill="#ffe4ed" transform="rotate(45)"/>
+              <ellipse cx="0" cy="-5" rx="2.5" ry="5" fill="#fff0f5" transform="rotate(90)"/>
+              <ellipse cx="0" cy="-5" rx="2.5" ry="5" fill="#ffe4ed" transform="rotate(135)"/>
+              <ellipse cx="0" cy="-5" rx="2.5" ry="5" fill="#fff0f5" transform="rotate(180)"/>
+              <ellipse cx="0" cy="-5" rx="2.5" ry="5" fill="#ffe4ed" transform="rotate(225)"/>
+              <ellipse cx="0" cy="-5" rx="2.5" ry="5" fill="#fff0f5" transform="rotate(270)"/>
+              <ellipse cx="0" cy="-5" rx="2.5" ry="5" fill="#ffe4ed" transform="rotate(315)"/>
+              <circle r="3" fill="#fbbf24"/>
+            </g>
+            <g transform="translate(104, 36)">
+              <ellipse cx="0" cy="-5" rx="2.5" ry="5" fill="#fff0f5" transform="rotate(22)"/>
+              <ellipse cx="0" cy="-5" rx="2.5" ry="5" fill="#ffe4ed" transform="rotate(67)"/>
+              <ellipse cx="0" cy="-5" rx="2.5" ry="5" fill="#fff0f5" transform="rotate(112)"/>
+              <ellipse cx="0" cy="-5" rx="2.5" ry="5" fill="#ffe4ed" transform="rotate(157)"/>
+              <ellipse cx="0" cy="-5" rx="2.5" ry="5" fill="#fff0f5" transform="rotate(202)"/>
+              <ellipse cx="0" cy="-5" rx="2.5" ry="5" fill="#ffe4ed" transform="rotate(247)"/>
+              <ellipse cx="0" cy="-5" rx="2.5" ry="5" fill="#fff0f5" transform="rotate(292)"/>
+              <ellipse cx="0" cy="-5" rx="2.5" ry="5" fill="#ffe4ed" transform="rotate(337)"/>
+              <circle r="3" fill="#fbbf24"/>
+            </g>
+            <!-- baby's breath (respiro) -->
+            <circle cx="68" cy="58" r="2" fill="#ffe4ed" opacity="0.9"/>
+            <circle cx="72" cy="52" r="1.5" fill="#fff" opacity="0.9"/>
+            <circle cx="65" cy="48" r="1.8" fill="#ffd6e8" opacity="0.8"/>
+            <circle cx="132" cy="56" r="2" fill="#ffe4ed" opacity="0.9"/>
+            <circle cx="128" cy="50" r="1.5" fill="#fff" opacity="0.9"/>
+            <circle cx="135" cy="46" r="1.8" fill="#ffd6e8" opacity="0.8"/>
+            <circle cx="84" cy="36" r="1.5" fill="#ffd6e8" opacity="0.7"/>
+            <circle cx="116" cy="38" r="1.5" fill="#ffd6e8" opacity="0.7"/>
+            <circle cx="78" cy="44" r="1.2" fill="#fff" opacity="0.8"/>
+            <circle cx="122" cy="42" r="1.2" fill="#fff" opacity="0.8"/>
+          </svg>
+        </div>
+
+        <!-- cabeçalho -->
+        <div class="letter-ornament">❧ &nbsp; Carta de Amor &nbsp; ❧</div>
+        <div class="letter-date">12 de junho de 2026</div>
+        <div class="letter-salutation">Meu amor,</div>
+
+        <!-- corpo -->
+        <div class="letter-body" id="letter-body"></div>
+
+        <div id="letter-extras" style="display:none">
+          <div class="floral-divider">🌹</div>
+          <div class="letter-sign">
+            Para sempre seu(sua),<br>
+            Com todo o amor do meu coração 💕
+            <span>— seu(sua) eterno(a) apaixonado(a)</span>
+          </div>
+          <div class="letter-postscript">✦ &nbsp; cada palavra aqui é apenas um fragmento do que sinto por você &nbsp; ✦</div>
+          <button class="letter-close-btn" onclick="closeLetter()">
+            Guardar no coração 💕
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function yesClick() {
+      document.getElementById("bear").src =
+        "https://media.tenor.com/gUiu1zyxfzYAAAAi/bear-kiss-bear-kisses.gif";
+      const title = document.getElementById("title");
+      title.innerHTML = "Eu te amo muito, meu amor ❤️";
+      title.classList.add("love-message");
+      document.getElementById("buttons").style.display = "none";
+
+      const wrap = document.createElement("div");
+      wrap.className = "orbit-wrap";
+      [{ emoji:"💕",start:"0deg",dur:"3.0s" },{ emoji:"✨",start:"120deg",dur:"3.8s" },{ emoji:"🌸",start:"240deg",dur:"4.6s" }].forEach(o => {
+        const s = document.createElement("span");
+        s.className = "orbit-heart";
+        s.textContent = o.emoji;
+        s.style.setProperty("--start", o.start);
+        s.style.animationDuration = o.dur;
+        wrap.appendChild(s);
+      });
+      document.body.appendChild(wrap);
+      createConfetti();
+      launchLoveWords();
+      setTimeout(openLetter, 5000);
+    }
+
+    const letterParagraphs = [
+      "Há momentos na vida que chegam sem avisar e nos transformam completamente. Você foi um desses momentos. Desde o instante em que nossos olhares se encontraram, algo dentro de mim mudou — como se o mundo tivesse ganhado cores que eu nunca tinha visto antes, como se o ar tivesse ficado mais suave de respirar.",
+
+      "Você tem esse jeito único de existir que me fascina todos os dias. O seu sorriso — esse que aparece nos cantos dos seus lábios antes mesmo de você perceber — é a coisa mais bonita que já vi. E a sua gargalhada, essa então, faz o mundo inteiro parar por um segundo.",
+
+      "Penso em você nas manhãs quando o sol ainda está acordando. Penso em você à tarde quando aquela música toca no rádio. Penso em você à noite, quando o silêncio cai e tudo fica quieto. Você se tornou um pensamento constante, uma presença que não precisa estar perto para ser sentida.",
+
+      "Não consigo explicar com palavras o quanto você significa para mim. Mas sei que, ao seu lado, me sinto em casa. Não aquele lar de quatro paredes — mas aquele lar que fica dentro do peito, quentinho, seguro, perfeito. Você é esse lar para mim.",
+
+      "Hoje, neste dia especial, quero que você saiba: sou o(a) mais feliz do mundo por te ter. Que cada dia ao seu lado seja mais bonito que o anterior, que cada abraço seja mais gostoso que o último, e que cada 'eu te amo' dito entre a gente carregue o peso de todos os outros que já sentimos mas não encontramos palavras para expressar.",
+
+      "Obrigado(a) por existir. Obrigado(a) por sorrir. Obrigado(a) por ser exatamente quem você é — sem mudança nenhuma. Você é a minha pessoa favorita neste mundo. 🌹"
+    ];
+
+    function openLetter() {
+      document.getElementById("letter-overlay").classList.add("show");
+      typeParagraphs(0);
+    }
+
+    function typeParagraphs(index) {
+      if (index >= letterParagraphs.length) {
+        document.getElementById("letter-extras").style.display = "block";
+        return;
+      }
+      const body = document.getElementById("letter-body");
+      if (index > 0) {
+        const div = document.createElement("div");
+        div.className = "floral-divider";
+        div.innerHTML = index % 2 === 0 ? "🌸" : "✦ &nbsp; ❤ &nbsp; ✦";
+        body.appendChild(div);
+      }
+      const p = document.createElement("p");
+      p.className = "typewriter";
+      body.appendChild(p);
+      const text = letterParagraphs[index];
+      let i = 0;
+      const interval = setInterval(() => {
+        p.textContent += text[i];
+        i++;
+        document.querySelector(".letter-paper").scrollTop = 99999;
+        if (i >= text.length) {
+          clearInterval(interval);
+          p.classList.add("done");
+          setTimeout(() => typeParagraphs(index + 1), 350);
+        }
+      }, 14);
+    }
+
+    function closeLetter() {
+      const overlay = document.getElementById("letter-overlay");
+      overlay.style.transition = "opacity 0.4s ease";
+      overlay.style.opacity = "0";
+      setTimeout(() => { overlay.classList.remove("show"); overlay.style.opacity = ""; }, 400);
+    }
+
+    function handleOverlayClick(e) {
+      if (e.target === document.getElementById("letter-overlay") || e.target.classList.contains("letter-backdrop")) closeLetter();
+    }
+
+    function createConfetti() {
+      const colors = ["#ff4f8b","#ff1493","#ffcc00","#ff6b6b","#8e44ad","#00c2ff","#2ecc71"];
+      const shapes = ["square","rect","dot"];
+      for (let i = 0; i < 180; i++) {
+        setTimeout(() => {
+          const c = document.createElement("div");
+          c.className = "confetti";
+          const shape = shapes[Math.floor(Math.random()*shapes.length)];
+          const size = Math.random()*8 + 6;
+          c.style.cssText = `left:${Math.random()*100}vw;width:${size}px;height:${shape==="rect"?size*2.2:size}px;border-radius:${shape==="dot"?"50%":"3px"};background:${colors[Math.floor(Math.random()*colors.length)]};animation-duration:${2+Math.random()*2.5}s;animation-delay:${Math.random()*0.6}s`;
+          document.body.appendChild(c);
+          setTimeout(() => c.remove(), 5500);
+        }, Math.random()*500);
+      }
+    }
+
+    function launchLoveWords() {
+      const words = ["te amo ❤️","amor","sempre","feliz","você","juntos","lindo(a)","meu tudo","para sempre","meu lar"];
+      for (let i = 0; i < 20; i++) {
+        setTimeout(() => {
+          const w = document.createElement("div");
+          w.className = "love-word";
+          w.textContent = words[Math.floor(Math.random()*words.length)];
+          w.style.cssText = `left:${8+Math.random()*82}vw;bottom:${5+Math.random()*45}vh;font-size:${14+Math.random()*16}px`;
+          document.body.appendChild(w);
+          setTimeout(() => w.remove(), 3200);
+        }, i * 220);
+      }
+    }
+
+    function moveButton() {
+      const btn = document.getElementById("no");
+      btn.style.transform = `translate(${Math.random()*300-150}px,${Math.random()*200-100}px)`;
+    }
+  </script>
+</body>
+</html>
