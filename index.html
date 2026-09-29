@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Dia dos Namorados</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+</head>
+
+<body>
+
+  <img id="bear"
+    src="https://gifdb.com/images/high/cute-love-bear-roses-ou7zho5oosxnpo6k.gif"
+    alt="Urso apaixonado">
+
+  <h1 id="title">Você quer namorar comigo?</h1>
+
+  <div class="buttons" id="buttons">
+    <button id="yes" onclick="yesClick()">SIM! <i class="fa-solid fa-heart"></i></button>
+    <button id="no" onmouseover="moveButton()">Não <i class="fa-solid fa-heart-crack"></i></button>
+  </div>
+
+  <div id="letter-overlay" onclick="handleOverlayClick(event)">
+    <div class="letter-backdrop"></div>
+
+    <div class="letter-wrapper">
+      <div class="letter-paper">
+
+        <div class="letter-seal">💌</div>
+
+        <div class="floral-corner-tl">
+          <svg width="90" height="90" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 80 Q30 55 45 30" stroke="#6d9e4a" stroke-width="1.5" fill="none"/>
+            <path d="M10 80 Q20 60 28 50" stroke="#6d9e4a" stroke-width="1.2" fill="none"/>
+            <path d="M22 63 Q32 55 28 45 Q18 52 22 63Z" fill="#7ab84f" opacity="0.85"/>
+            <path d="M30 52 Q40 44 38 34 Q28 40 30 52Z" fill="#8ac45a" opacity="0.8"/>
+            <path d="M16 72 Q8 62 14 53 Q22 60 16 72Z" fill="#7ab84f" opacity="0.75"/>
+            <circle cx="46" cy="28" r="10" fill="#e8294e" opacity="0.15"/>
+            <path d="M46 18 Q52 22 52 28 Q52 34 46 38 Q40 34 40 28 Q40 22 46 18Z" fill="#e8294e"/>
+            <path d="M46 20 Q50 24 50 28 Q50 32 46 36 Q42 32 42 28 Q42 24 46 20Z" fill="#f5527a"/>
+            <path d="M38 25 Q40 20 46 20 Q44 26 38 25Z" fill="#f5527a"/>
+            <path d="M54 25 Q52 20 46 20 Q48 26 54 25Z" fill="#cc2244"/>
+            <path d="M46 36 Q40 33 40 28 Q43 32 46 36Z" fill="#cc2244"/>
+            <path d="M46 36 Q52 33 52 28 Q49 32 46 36Z" fill="#cc2244"/>
+            <circle cx="46" cy="28" r="3" fill="#fff" opacity="0.25"/>
+            <path d="M28 48 Q33 44 33 48 Q33 52 28 54 Q23 52 23 48 Q23 44 28 48Z" fill="#e8294e" opacity="0.9"/>
+            <path d="M28 49 Q31 46 31 48 Q31 51 28 53 Q25 51 25 48 Q25 46 28 49Z" fill="#f5527a" opacity="0.9"/>
+            <circle cx="38" cy="56" r="5" fill="#ffd6e8" opacity="0.6"/>
+            <circle cx="38" cy="51" r="3" fill="#ffb3cc" opacity="0.8"/>
+            <circle cx="43" cy="54" r="3" fill="#ffb3cc" opacity="0.8"/>
+            <circle cx="41" cy="59" r="3" fill="#ffb3cc" opacity="0.8"/>
+            <circle cx="35" cy="59" r="3" fill="#ffd6e8" opacity="0.8"/>
+            <circle cx="33" cy="54" r="3" fill="#ffd6e8" opacity="0.8"/>
+            <circle cx="38" cy="56" r="2.5" fill="#ff4f8b" opacity="0.7"/>
+          </svg>
+        </div>
+
+        <div class="floral-corner-tr">
+          <svg width="90" height="90" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 80 Q30 55 45 30" stroke="#6d9e4a" stroke-width="1.5" fill="none"/>
+            <path d="M10 80 Q20 60 28 50" stroke="#6d9e4a" stroke-width="1.2" fill="none"/>
+            <path d="M22 63 Q32 55 28 45 Q18 52 22 63Z" fill="#7ab84f" opacity="0.85"/>
+            <path d="M30 52 Q40 44 38 34 Q28 40 30 52Z" fill="#8ac45a" opacity="0.8"/>
+            <path d="M16 72 Q8 62 14 53 Q22 60 16 72Z" fill="#7ab84f" opacity="0.75"/>
+            <circle cx="46" cy="28" r="10" fill="#e8294e" opacity="0.15"/>
+            <path d="M46 18 Q52 22 52 28 Q52 34 46 38 Q40 34 40 28 Q40 22 46 18Z" fill="#e8294e"/>
+            <path d="M46 20 Q50 24 50 28 Q50 32 46 36 Q42 32 42 28 Q42 24 46 20Z" fill="#f5527a"/>
+            <path d="M38 25 Q40 20 46 20 Q44 26 38 25Z" fill="#f5527a"/>
+            <path d="M54 25 Q52 20 46 20 Q48 26 54 25Z" fill="#cc2244"/>
+            <path d="M46 36 Q40 33 40 28 Q43 32 46 36Z" fill="#cc2244"/>
+            <path d="M46 36 Q52 33 52 28 Q49 32 46 36Z" fill="#cc2244"/>
+            <circle cx="46" cy="28" r="3" fill="#fff" opacity="0.25"/>
+            <path d="M28 48 Q33 44 33 48 Q33 52 28 54 Q23 52 23 48 Q23 44 28 48Z" fill="#e8294e" opacity="0.9"/>
+            <path d="M28 49 Q31 46 31 48 Q31 51 28 53 Q25 51 25 48 Q25 46 28 49Z" fill="#f5527a" opacity="0.9"/>
+            <circle cx="38" cy="56" r="5" fill="#ffd6e8" opacity="0.6"/>
+            <circle cx="38" cy="51" r="3" fill="#ffb3cc" opacity="0.8"/>
+            <circle cx="43" cy="54" r="3" fill="#ffb3cc" opacity="0.8"/>
+            <circle cx="41" cy="59" r="3" fill="#ffb3cc" opacity="0.8"/>
+            <circle cx="35" cy="59" r="3" fill="#ffd6e8" opacity="0.8"/>
+            <circle cx="33" cy="54" r="3" fill="#ffd6e8" opacity="0.8"/>
+            <circle cx="38" cy="56" r="2.5" fill="#ff4f8b" opacity="0.7"/>
+          </svg>
+        </div>
+
+        <div class="floral-corner-bl">
+          <svg width="80" height="80" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 80 Q30 55 45 30" stroke="#6d9e4a" stroke-width="1.5" fill="none" opacity="0.6"/>
+            <path d="M22 63 Q32 55 28 45 Q18 52 22 63Z" fill="#7ab84f" opacity="0.55"/>
+            <path d="M30 52 Q40 44 38 34 Q28 40 30 52Z" fill="#8ac45a" opacity="0.5"/>
+            <path d="M28 48 Q33 44 33 48 Q33 52 28 54 Q23 52 23 48 Q23 44 28 48Z" fill="#e8294e" opacity="0.6"/>
+            <path d="M28 49 Q31 46 31 48 Q31 51 28 53 Q25 51 25 48 Q25 46 28 49Z" fill="#f5527a" opacity="0.6"/>
+            <circle cx="38" cy="56" r="4" fill="#ffd6e8" opacity="0.5"/>
+            <circle cx="38" cy="51" r="2.5" fill="#ffb3cc" opacity="0.6"/>
+            <circle cx="43" cy="54" r="2.5" fill="#ffb3cc" opacity="0.6"/>
+            <circle cx="38" cy="56" r="2" fill="#ff4f8b" opacity="0.5"/>
+          </svg>
+        </div>
+
+        <div class="floral-corner-br">
+          <svg width="80" height="80" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 80 Q30 55 45 30" stroke="#6d9e4a" stroke-width="1.5" fill="none" opacity="0.6"/>
+            <path d="M22 63 Q32 55 28 45 Q18 52 22 63Z" fill="#7ab84f" opacity="0.55"/>
+            <path d="M30 52 Q40 44 38 34 Q28 40 30 52Z" fill="#8ac45a" opacity="0.5"/>
+            <path d="M28 48 Q33 44 33 48 Q33 52 28 54 Q23 52 23 48 Q23 44 28 48Z" fill="#e8294e" opacity="0.6"/>
+            <path d="M28 49 Q31 46 31 48 Q31 51 28 53 Q25 51 25 48 Q25 46 28 49Z" fill="#f5527a" opacity="0.6"/>
+            <circle cx="38" cy="56" r="4" fill="#ffd6e8" opacity="0.5"/>
+            <circle cx="38" cy="51" r="2.5" fill="#ffb3cc" opacity="0.6"/>
+            <circle cx="43" cy="54" r="2.5" fill="#ffb3cc" opacity="0.6"/>
+            <circle cx="38" cy="56" r="2" fill="#ff4f8b" opacity="0.5"/>
+          </svg>
+        </div>
+
+        <div class="bouquet-wrap">
+          <svg width="200" height="130" viewBox="0 0 200 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M85 120 Q100 112 115 120" stroke="#ff4f8b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M85 120 Q78 130 72 128 Q82 116 85 120Z" fill="#ff4f8b" opacity="0.8"/>
+            <path d="M115 120 Q122 130 128 128 Q118 116 115 120Z" fill="#ff4f8b" opacity="0.8"/>
+            <path d="M88 122 Q100 116 112 122 Q100 126 88 122Z" fill="#ffb3cc"/>
+
+            <path d="M100 118 L100 85" stroke="#5a8c35" stroke-width="2" fill="none"/>
+            <path d="M100 110 Q88 100 80 80" stroke="#5a8c35" stroke-width="1.5" fill="none"/>
+            <path d="M100 108 Q112 98 120 78" stroke="#5a8c35" stroke-width="1.5" fill="none"/>
+            <path d="M100 106 Q92 94 88 68" stroke="#5a8c35" stroke-width="1.4" fill="none"/>
+            <path d="M100 105 Q108 93 112 67" stroke="#5a8c35" stroke-width="1.4" fill="none"/>
+            <path d="M100 103 Q95 90 96 62" stroke="#5a8c35" stroke-width="1.3" fill="none"/>
+            <path d="M100 102 Q105 89 104 62" stroke="#5a8c35" stroke-width="1.3" fill="none"/>
+
+            <path d="M92 96 Q84 88 88 78 Q96 84 92 96Z" fill="#70b040" opacity="0.85"/>
+            <path d="M108 94 Q116 86 112 76 Q104 82 108 94Z" fill="#70b040" opacity="0.85"/>
+            <path d="M86 86 Q78 80 80 70 Q88 74 86 86Z" fill="#82c050" opacity="0.75"/>
+            <path d="M114 84 Q122 78 120 68 Q112 72 114 84Z" fill="#82c050" opacity="0.75"/>
+
+            <g transform="translate(100, 52)">
+              <circle r="14" fill="#e8294e" opacity="0.12"/>
+              <path d="M0,-12 Q8,-6 8,0 Q8,8 0,12 Q-8,8 -8,0 Q-8,-6 0,-12Z" fill="#d42040"/>
+              <path d="M0,-10 Q6,-5 6,0 Q6,6 0,10 Q-6,6 -6,0 Q-6,-5 0,-10Z" fill="#e8294e"/>
+              <path d="M-8,-4 Q-4,-10 0,-10 Q-2,-4 -8,-4Z" fill="#f05070"/>
+              <path d="M8,-4 Q4,-10 0,-10 Q2,-4 8,-4Z" fill="#c01830"/>
+              <path d="M-8,4 Q-10,0 -8,-4 Q-4,0 -8,4Z" fill="#f05070"/>
+              <path d="M8,4 Q10,0 8,-4 Q4,0 8,4Z" fill="#c01830"/>
+              <path d="M0,10 Q-8,8 -8,0 Q-4,4 0,10Z" fill="#c01830"/>
+              <path d="M0,10 Q8,8 8,0 Q4,4 0,10Z" fill="#d42040"/>
+              <circle r="4" fill="#fff" opacity="0.2"/>
+              <circle r="2" fill="#ffcccc" opacity="0.4"/>
+            </g>
+
+            <g transform="translate(80, 62)">
+              <path d="M0,-10 Q7,-5 7,0 Q7,7 0,10 Q-7,7 -7,0 Q-7,-5 0,-10Z" fill="#c81838"/>
+              <path d="M0,-8 Q5,-4 5,0 Q5,5 0,8 Q-5,5 -5,0 Q-5,-4 0,-8Z" fill="#e8294e"/>
+              <path d="M-7,-2 Q-3,-8 0,-8 Q-1,-2 -7,-2Z" fill="#f05070"/>
+              <path d="M7,-2 Q3,-8 0,-8 Q1,-2 7,-2Z" fill="#c01830"/>
+              <circle r="3" fill="#fff" opacity="0.18"/>
+            </g>
+
+            <g transform="translate(120, 60)">
+              <path d="M0,-10 Q7,-5 7,0 Q7,7 0,10 Q-7,7 -7,0 Q-7,-5 0,-10Z" fill="#c81838"/>
+              <path d="M0,-8 Q5,-4 5,0 Q5,5 0,8 Q-5,5 -5,0 Q-5,-4 0,-8Z" fill="#e8294e"/>
+              <path d="M-7,-2 Q-3,-8 0,-8 Q-1,-2 -7,-2Z" fill="#f05070"/>
+              <path d="M7,-2 Q3,-8 0,-8 Q1,-2 7,-2Z" fill="#c01830"/>
+              <circle r="3" fill="#fff" opacity="0.18"/>
+            </g>
+
+            <g transform="translate(88, 42)">
+              <ellipse cx="0" cy="-7" rx="4" ry="7" fill="#ffb3cc"/>
+              <ellipse cx="0" cy="-7" rx="4" ry="7" fill="#ff80aa" transform="rotate(72)"/>
+              <ellipse cx="0" cy="-7" rx="4" ry="7" fill="#ffb3cc" transform="rotate(144)"/>
+              <ellipse cx="0" cy="-7" rx="4" ry="7" fill="#ff80aa" transform="rotate(216)"/>
+              <ellipse cx="0" cy="-7" rx="4" ry="7" fill="#ffb3cc" transform="rotate(288)"/>
+              <circle r="4" fill="#ffd6e8"/>
+              <circle r="2" fill="#ff4f8b"/>
+            </g>
+
+            <g transform="translate(112, 44)">
+              <ellipse cx="0" cy="-7" rx="4" ry="7" fill="#ffb3cc"/>
+              <ellipse cx="0" cy="-7" rx="4" ry="7" fill="#ff80aa" transform="rotate(72)"/>
+              <ellipse cx="0" cy="-7" rx="4" ry="7" fill="#ffb3cc" transform="rotate(144)"/>
+              <ellipse cx="0" cy="-7" rx="4" ry="7" fill="#ff80aa" transform="rotate(216)"/>
+              <ellipse cx="0" cy="-7" rx="4" ry="7" fill="#ffb3cc" transform="rotate(288)"/>
+              <circle r="4" fill="#ffd6e8"/>
+              <circle r="2" fill="#ff4f8b"/>
+            </g>
+
+            <g transform="translate(74, 52)">
+              <ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="#d8b4fe"/>
+              <ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="#c084fc" transform="rotate(60)"/>
+              <ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="#d8b4fe" transform="rotate(120)"/>
+              <ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="#c084fc" transform="rotate(180)"/>
+              <ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="#d8b4fe" transform="rotate(240)"/>
+              <ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="#c084fc" transform="rotate(300)"/>
+              <circle r="3.5" fill="#ede9fe"/>
+              <circle r="1.5" fill="#9333ea"/>
+            </g>
+
+            <g transform="translate(126, 50)">
+              <ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="#d8b4fe"/>
+              <ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="#c084fc" transform="rotate(60)"/>
+              <ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="#d8b4fe" transform="rotate(120)"/>
+              <ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="#c084fc" transform="rotate(180)"/>
+              <ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="#d8b4fe" transform="rotate(240)"/>
+              <ellipse cx="0" cy="-6" rx="3.5" ry="6" fill="#c084fc" transform="rotate(300)"/>
+              <circle r="3.5" fill="#ede9fe"/>
+              <circle r="1.5" fill="#9333ea"/>
+            </g>
+
+            <circle cx="68" cy="58" r="2" fill="#ffe4ed"/>
+            <circle cx="72" cy="52" r="1.5" fill="#fff"/>
+            <circle cx="65" cy="48" r="1.8" fill="#ffd6e8"/>
+            <circle cx="132" cy="56" r="2" fill="#ffe4ed"/>
+            <circle cx="128" cy="50" r="1.5" fill="#fff"/>
+            <circle cx="135" cy="46" r="1.8" fill="#ffd6e8"/>
+          </svg>
+        </div>
+
+        <div class="letter-ornament">❧ &nbsp; Carta de Amor &nbsp; ❧</div>
+        <div class="letter-date">12 de junho de 2026</div>
+        <div class="letter-salutation">Meu amor,</div>
+
+        <div class="letter-body" id="letter-body"></div>
+
+        <div id="letter-extras" style="display:none">
+          <div class="floral-divider">🌹</div>
+
+          <div class="letter-sign">
+            Para sempre seu(sua),<br>
+            Com todo o amor do meu coração 💕
+            <span>— seu(sua) eterno(a) apaixonado(a)</span>
+          </div>
+
+          <div class="letter-postscript">
+            ✦ &nbsp; cada palavra aqui é apenas um fragmento do que sinto por você &nbsp; ✦
+          </div>
+
+          <button class="letter-close-btn" onclick="closeLetter()">
+            Guardar no coração 💕
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
